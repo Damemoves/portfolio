@@ -28,7 +28,10 @@ body.revealed #bg{opacity:.5}
 /* intro */
 #intro{position:fixed;inset:0;z-index:2;touch-action:none;cursor:crosshair}
 #intro .memo{position:absolute;left:50%;transform:translateX(-50%);width:min(560px,86vw);text-align:center;color:var(--mute);font-size:clamp(15px,1.6vw,18px);margin:0;transition:opacity .4s}
-#intro .memo b{color:var(--ice);font-weight:500}
+#intro .memo .roles{display:block;color:var(--ice);font-weight:500;font-size:clamp(16px,1.8vw,20px);margin-bottom:6px}
+#intro .memo .roles span{color:var(--hot);padding:0 .35em}
+#dec{display:block;min-height:1.6em;font-variant-ligatures:none}
+#dec i{font-style:normal;color:var(--ice);font-family:"JetBrains Mono",monospace;font-size:.92em}
 #hint{position:absolute;left:50%;bottom:clamp(24px,6vh,56px);transform:translateX(-50%);color:var(--mute);font-size:13px;display:flex;align-items:center;gap:10px;opacity:0;animation:fade 1s 1.6s forwards;transition:opacity .4s}
 #hint i{width:22px;height:34px;border:1.5px solid var(--mute);border-radius:12px;position:relative}
 #hint i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--hot);animation:wig 1.8s infinite}
@@ -70,6 +73,11 @@ h2{font:800 clamp(34px,5vw,52px)/1.05 Syne,sans-serif;margin:0;text-wrap:balance
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);border-top:1px solid var(--line)}
 .about p{color:var(--mute);margin:0 0 14px;max-width:62ch}
 .skills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 0}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:clamp(28px,4vw,48px)}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;backdrop-filter:blur(6px)}
+.pillar h3{font:800 28px/1.1 Syne,sans-serif;margin:14px 0 10px}
+.pillar p{color:var(--mute);margin:0}
+.glyph{display:inline-grid;place-items:center;min-width:52px;height:52px;padding:0 10px;border-radius:12px;background:rgba(255,122,69,.12);color:var(--hot);font:500 18px "JetBrains Mono",monospace}
 .skills li{border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:14px}
 footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer h2{font-size:clamp(28px,4vw,40px)}
@@ -85,7 +93,7 @@ footer h2{font-size:clamp(28px,4vw,40px)}
 <section id="intro" aria-label="Intro">
   <h1 class="sr">Damian Lucic</h1>
   <!-- Edit your memo line here -->
-  <p class="memo" id="memo">Developer who builds things for the web. <b>Brush the code aside</b> to see the work.</p>
+  <p class="memo" id="memo"><span class="roles">Builder<span>/</span>Designer<span>/</span>Problem solver</span><span id="dec">I imagine it, then I make it real.</span></p>
   <div id="hint"><i aria-hidden="true"></i><span id="hintText">Move your mouse to wipe</span></div>
   <button id="skip" type="button">Skip intro</button>
 </section>
@@ -103,8 +111,8 @@ footer h2{font-size:clamp(28px,4vw,40px)}
     <section class="band" id="work">
       <div class="wrap">
         <div class="lead">
-          <h2>Things I've built</h2>
-          <p>A mix of apps, tools and experiments. Each one taught me something new about shipping software people actually use.</p>
+          <h2>Ideas I've turned real</h2>
+          <p>Apps, tools, games and experiments. Each one started as a question I couldn't stop thinking about, and ended as something people can actually use.</p>
         </div>
         <p class="note">Placeholder projects for now. They get swapped for the real list.</p>
         <div class="grid" id="grid"></div>
@@ -112,12 +120,18 @@ footer h2{font-size:clamp(28px,4vw,40px)}
     </section>
 
     <section class="band" id="about">
-      <div class="wrap about">
-        <h2>About</h2>
-        <div>
-          <p>I'm Damian, a developer who likes the point where code turns into something you can see and touch. I care about fast, playful interfaces and clean code underneath them.</p>
-          <p>This page is one of those experiments: the background is a live grid of characters drawn on a canvas, and the intro you just wiped away was your cursor colliding with a few thousand bits.</p>
-          <ul class="skills"><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Node.js</li><li>HTML Canvas</li><li>CSS</li><li>Git</li></ul>
+      <div class="wrap">
+        <div class="about">
+          <h2>More than code</h2>
+          <div>
+            <p>I'm Damian. Writing code is only one part of what I do. I come up with the idea, design how it should look and feel, figure out the hard parts nobody has a tutorial for, and build it end to end.</p>
+            <p>This page is a small example: the background is a live grid of characters drawn on a canvas, and the intro you just wiped away was your cursor colliding with a few thousand bits.</p>
+          </div>
+        </div>
+        <div class="pillars">
+          <article class="pillar"><b class="glyph" aria-hidden="true">{ }</b><h3>Imagine</h3><p>I start from what could exist, not what already does. Concepts, interactions and worlds that make people stop and look twice.</p><ul class="skills"><li>Concept design</li><li>Storytelling</li><li>Game ideas</li><li>Prototyping</li></ul></article>
+          <article class="pillar"><b class="glyph" aria-hidden="true">&lt;/&gt;</b><h3>Create</h3><p>I design and build the whole thing: the look, the motion, the feel, and the clean code that holds it together.</p><ul class="skills"><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Node.js</li><li>HTML Canvas</li><li>UI and motion design</li></ul></article>
+          <article class="pillar"><b class="glyph" aria-hidden="true">#?!</b><h3>Solve</h3><p>Give me a messy, complex problem. I break it into pieces, find the one that matters, and turn it into something simple that works.</p><ul class="skills"><li>Systems thinking</li><li>Debugging</li><li>APIs and data</li><li>Performance</li></ul></article>
         </div>
       </div>
     </section>
@@ -157,6 +171,17 @@ for(const card of grid.querySelectorAll('.card')){
   card.addEventListener('pointerenter',on);card.addEventListener('pointerleave',off);
   card.addEventListener('focusin',on);card.addEventListener('focusout',off);
 }
+
+/* ---------- rotating memo line that decodes like scrambled code ---------- */
+const LINES=["I imagine it, then I make it real.","Hard problems, simple solutions.","Design, code and everything between.","Building things that don't exist yet."];
+const dec=document.getElementById('dec');let li=0;
+function decode(to){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){dec.textContent=to;return}
+  let f=0;const N=to.length,iv=setInterval(()=>{f++;const done=Math.floor(f*1.4);
+    dec.innerHTML=to.split('').map((c,k)=>k<done||c===' '?esc(c):`<i>${esc(GL[(Math.random()*GL.length)|0])}</i>`).join('');
+    if(done>=N){clearInterval(iv);dec.textContent=to}},30);
+}
+setInterval(()=>{if(!document.body.classList.contains('revealed')){li=(li+1)%LINES.length;decode(LINES[li])}},3400);
 
 /* ---------- canvas setup ---------- */
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
