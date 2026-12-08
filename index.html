@@ -62,7 +62,12 @@ h2{font:800 clamp(34px,5vw,52px)/1.05 Syne,sans-serif;margin:0;text-wrap:balance
 .card:hover,.card:focus-within{transform:translateY(-4px);border-color:rgba(223,242,255,.35)}
 .thumb{position:relative;height:170px;overflow:hidden;background:radial-gradient(120% 90% at 20% 0%,var(--c1),transparent 60%),radial-gradient(90% 80% at 100% 100%,var(--c2),transparent 60%),#0a0e14}
 .thumb pre{position:absolute;inset:-6px;margin:0;font:500 12px/14px "JetBrains Mono",monospace;color:rgba(223,242,255,.28);white-space:pre-wrap;word-break:break-all;-webkit-mask:linear-gradient(160deg,#000 10%,transparent 85%);mask:linear-gradient(160deg,#000 10%,transparent 85%)}
-.thumb strong{position:absolute;left:20px;bottom:16px;font:800 26px/1.05 Syne,sans-serif;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6);max-width:80%}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.thumb.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,17,55,.15),rgba(6,8,12,.85))}
+.thumb.has-img pre{z-index:1;opacity:0;transition:opacity .3s}
+.card:hover .thumb.has-img pre{opacity:1}.card:hover .thumb img{transform:scale(1.05)}
+.badge{position:absolute;z-index:2;top:14px;left:16px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--hot);color:#140600}
+.thumb strong{z-index:2;position:absolute;left:20px;bottom:16px;font:800 26px/1.05 Syne,sans-serif;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6);max-width:80%}
 .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
 .body p{margin:0;color:var(--mute);font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
@@ -114,7 +119,7 @@ footer h2{font-size:clamp(28px,4vw,40px)}
           <h2>Ideas I've turned real</h2>
           <p>Apps, tools, games and experiments. Each one started as a question I couldn't stop thinking about, and ended as something people can actually use.</p>
         </div>
-        <p class="note">Placeholder projects for now. They get swapped for the real list.</p>
+        <p class="note">Limitless Exterior is real. The rest are placeholders until the real list goes in.</p>
         <div class="grid" id="grid"></div>
       </div>
     </section>
@@ -149,6 +154,7 @@ footer h2{font-size:clamp(28px,4vw,40px)}
 {
 /* ---------- projects (placeholder: replace with real ones) ---------- */
 const projects=[
+  {t:"Limitless Exterior",badge:"Live client site",d:"The full website for an exterior cleaning and Christmas lights business in Etobicoke and the GTA. Fast static pages generated from one Python build script, a video hero, SEO and local-business markup, and a quote form that sends leads straight to the owner.",tags:["HTML","CSS","JavaScript","Python","SEO","Netlify"],c:["#0170fa","#011137"],img:"img/limitless-exterior.jpg",live:"https://limitlessexterior.ca/",code:"https://github.com/Damemoves/LimitlessExterior"},
   {t:"Portfolio intro",d:"This site. A canvas field of live code that reacts to the cursor and bursts into particles to reveal the work.",tags:["Canvas","JavaScript","CSS"],c:["#1a3a5c","#3b1c12"],live:"#",code:"https://github.com/Damemoves/portfolio"},
   {t:"Pixel party game",d:"A browser multiplayer hangout with custom avatars, rooms and real-time chat.",tags:["Node.js","WebSockets","Canvas"],c:["#123d36","#2a1440"],live:"#",code:"#"},
   {t:"Budget tracker",d:"Log spending in seconds, see where the money goes with monthly charts and category limits.",tags:["React","Charts","LocalStorage"],c:["#2b2a10","#10283d"],live:"#",code:"#"},
@@ -161,9 +167,9 @@ const rnd=n=>{let s="";for(let i=0;i<n;i++)s+=GL[(Math.random()*GL.length)|0];re
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m]);
 const grid=document.getElementById('grid');
 grid.innerHTML=projects.map(p=>`<article class="card">
-  <div class="thumb" style="--c1:${esc(p.c[0])};--c2:${esc(p.c[1])}"><pre aria-hidden="true"></pre><strong>${esc(p.t)}</strong></div>
+  <div class="thumb${p.img?' has-img':''}" style="--c1:${esc(p.c[0])};--c2:${esc(p.c[1])}">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:''}<pre aria-hidden="true"></pre>${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}<strong>${esc(p.t)}</strong></div>
   <div class="body"><p>${esc(p.d)}</p><ul class="tags">${p.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
-  <div class="links"><a href="${esc(p.live)}">Live demo</a><a href="${esc(p.code)}">Code</a></div></div></article>`).join('');
+  <div class="links"><a href="${esc(p.live)}">${p.img?'Visit site':'Live demo'}</a><a href="${esc(p.code)}">Code</a></div></div></article>`).join('');
 for(const card of grid.querySelectorAll('.card')){
   const pre=card.querySelector('pre');pre.textContent=rnd(520);let iv=0;
   const on=()=>{if(iv||REDUCED)return;iv=setInterval(()=>{const a=pre.textContent.split('');for(let k=0;k<40;k++)a[(Math.random()*a.length)|0]=GL[(Math.random()*GL.length)|0];pre.textContent=a.join('')},60)};
