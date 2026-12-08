@@ -1,19 +1,332 @@
 <!DOCTYPE html>
 <html lang="en">
-<Head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Portfolio Website</title>
-</Head>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damian Lucic</title>
+<meta name="claude:search" content="A personal developer portfolio with a dark, shimmering background of drifting code characters that light up and scramble around the cursor. It opens on the name Damian Lucic built from glowing bits; moving the mouse or swiping wipes the name away in a burst of exploding particles and reveals a grid of project cards. Similar to a matrix-style code rain intro or a particle text reveal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: confident, a little mysterious, then plainly useful once the work shows.
+IDEA: a terminal at night: a field of live code you physically brush aside to find the work.
+PICTURE: full-screen canvas of shimmering glyphs; the name is built from bits that burst under the cursor.
+COLOUR and TYPE: ink #06080c, silver glyphs #8fa3b8, ice highlight #dff2ff, one warm accent #ff7a45. Syne 800 for the name, Inter for text.
+LAYOUT: intro is one centred screen; then a sticky slim header, a project grid up to 1240px, about and contact bands.
+*/
+:root{color-scheme:dark;--bg:#06080c;--ink:#e9eef5;--mute:#8fa3b8;--ice:#dff2ff;--hot:#ff7a45;--card:rgba(12,16,23,.72);--line:rgba(143,163,184,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body.locked{overflow:hidden}
+#bg{position:fixed;top:0;left:0;width:100%;height:100%;display:block;transition:opacity 1.2s ease}
+body.revealed #bg{opacity:.5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-<body>
-    <header>
-        <a href="#" class="logo"> Damian</a>
-    </header>
+/* intro */
+#intro{position:fixed;inset:0;z-index:2;touch-action:none;cursor:crosshair}
+#intro .memo{position:absolute;left:50%;transform:translateX(-50%);width:min(560px,86vw);text-align:center;color:var(--mute);font-size:clamp(15px,1.6vw,18px);margin:0;transition:opacity .4s}
+#intro .memo b{color:var(--ice);font-weight:500}
+#hint{position:absolute;left:50%;bottom:clamp(24px,6vh,56px);transform:translateX(-50%);color:var(--mute);font-size:13px;display:flex;align-items:center;gap:10px;opacity:0;animation:fade 1s 1.6s forwards;transition:opacity .4s}
+#hint i{width:22px;height:34px;border:1.5px solid var(--mute);border-radius:12px;position:relative}
+#hint i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--hot);animation:wig 1.8s infinite}
+#skip{position:absolute;top:16px;right:16px;background:none;border:1px solid var(--line);color:var(--mute);font:inherit;font-size:13px;padding:10px 16px;border-radius:99px;cursor:pointer;min-height:44px}
+#skip:hover,#skip:focus-visible{color:var(--ink);border-color:var(--mute);outline:none}
+#intro.gone{opacity:0;pointer-events:none;transition:opacity .6s}
+@keyframes fade{to{opacity:1}}
+@keyframes wig{0%,100%{transform:translate(0,0)}25%{transform:translate(5px,8px)}75%{transform:translate(-5px,8px)}}
 
-    <nav>
-        <a href="#" class="active"> Home</a>
+/* site */
+#site{position:relative;z-index:1;opacity:0;visibility:hidden;transition:opacity 1s .2s}
+body.revealed #site{opacity:1;visibility:visible}
+header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px max(5vw,16px);background:linear-gradient(var(--bg),rgba(6,8,12,.6));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font:800 20px Syne,sans-serif;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--hot)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a,nav button{color:var(--mute);text-decoration:none;font:inherit;font-size:15px;padding:10px 12px;border-radius:8px;background:none;border:0;cursor:pointer}
+nav a:hover,nav button:hover,nav a:focus-visible,nav button:focus-visible{color:var(--ink);background:rgba(143,163,184,.1);outline:none}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+h2{font:800 clamp(34px,5vw,52px)/1.05 Syne,sans-serif;margin:0;text-wrap:balance;letter-spacing:-.02em}
+.lead p{color:var(--mute);margin:0;max-width:46ch}
+.note{font-size:13px;color:var(--mute);margin:0 0 16px;display:flex;align-items:center;gap:8px}
+.note::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--hot)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;backdrop-filter:blur(6px);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.card:hover,.card:focus-within{transform:translateY(-4px);border-color:rgba(223,242,255,.35)}
+.thumb{position:relative;height:170px;overflow:hidden;background:radial-gradient(120% 90% at 20% 0%,var(--c1),transparent 60%),radial-gradient(90% 80% at 100% 100%,var(--c2),transparent 60%),#0a0e14}
+.thumb pre{position:absolute;inset:-6px;margin:0;font:500 12px/14px "JetBrains Mono",monospace;color:rgba(223,242,255,.28);white-space:pre-wrap;word-break:break-all;-webkit-mask:linear-gradient(160deg,#000 10%,transparent 85%);mask:linear-gradient(160deg,#000 10%,transparent 85%)}
+.thumb strong{position:absolute;left:20px;bottom:16px;font:800 26px/1.05 Syne,sans-serif;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6);max-width:80%}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body p{margin:0;color:var(--mute);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.tags li{font-size:13px;padding:3px 10px;border-radius:99px;background:rgba(143,163,184,.1);color:var(--ice)}
+.links{display:flex;gap:18px;margin-top:auto;padding-top:4px}
+.links a{color:var(--ink);font-weight:500;font-size:15px;text-decoration:none;border-bottom:1px solid var(--hot);padding:6px 0}
+.links a:hover,.links a:focus-visible{color:var(--hot);outline:none}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);border-top:1px solid var(--line)}
+.about p{color:var(--mute);margin:0 0 14px;max-width:62ch}
+.skills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 0}
+.skills li{border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:14px}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer h2{font-size:clamp(28px,4vw,40px)}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:var(--hot);color:#140600;font-weight:600;text-decoration:none}
+.cta:hover,.cta:focus-visible{background:#ff946a;outline:2px solid var(--ice);outline-offset:3px}
+@media(max-width:760px){.lead,.about{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="locked">
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<section id="intro" aria-label="Intro">
+  <h1 class="sr">Damian Lucic</h1>
+  <!-- Edit your memo line here -->
+  <p class="memo" id="memo">Developer who builds things for the web. <b>Brush the code aside</b> to see the work.</p>
+  <div id="hint"><i aria-hidden="true"></i><span id="hintText">Move your mouse to wipe</span></div>
+  <button id="skip" type="button">Skip intro</button>
+</section>
+
+<div id="site">
+  <header>
+    <a class="logo" href="#work">Damian Lucic<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <button type="button" id="replay">Replay intro</button>
     </nav>
+  </header>
 
+  <main>
+    <section class="band" id="work">
+      <div class="wrap">
+        <div class="lead">
+          <h2>Things I've built</h2>
+          <p>A mix of apps, tools and experiments. Each one taught me something new about shipping software people actually use.</p>
+        </div>
+        <p class="note">Placeholder projects for now. They get swapped for the real list.</p>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <section class="band" id="about">
+      <div class="wrap about">
+        <h2>About</h2>
+        <div>
+          <p>I'm Damian, a developer who likes the point where code turns into something you can see and touch. I care about fast, playful interfaces and clean code underneath them.</p>
+          <p>This page is one of those experiments: the background is a live grid of characters drawn on a canvas, and the intro you just wiped away was your cursor colliding with a few thousand bits.</p>
+          <ul class="skills"><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Node.js</li><li>HTML Canvas</li><li>CSS</li><li>Git</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="band" id="contact">
+      <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;width:100%">
+        <h2>Let's build something.</h2>
+        <a class="cta" href="https://github.com/Damemoves">See my GitHub</a>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script>
+{
+/* ---------- projects (placeholder: replace with real ones) ---------- */
+const projects=[
+  {t:"Portfolio intro",d:"This site. A canvas field of live code that reacts to the cursor and bursts into particles to reveal the work.",tags:["Canvas","JavaScript","CSS"],c:["#1a3a5c","#3b1c12"],live:"#",code:"https://github.com/Damemoves/portfolio"},
+  {t:"Pixel party game",d:"A browser multiplayer hangout with custom avatars, rooms and real-time chat.",tags:["Node.js","WebSockets","Canvas"],c:["#123d36","#2a1440"],live:"#",code:"#"},
+  {t:"Budget tracker",d:"Log spending in seconds, see where the money goes with monthly charts and category limits.",tags:["React","Charts","LocalStorage"],c:["#2b2a10","#10283d"],live:"#",code:"#"},
+  {t:"Weather now",d:"A minimal forecast app with hourly breakdowns and a mood-matching animated sky.",tags:["API","TypeScript","Vite"],c:["#0f2f4d","#3a2510"],live:"#",code:"#"},
+  {t:"Discord helper bot",d:"Moderation, reminders and mini-games for a community server, with a small web dashboard.",tags:["Node.js","Discord API"],c:["#241640","#103a2c"],live:"#",code:"#"},
+  {t:"Snippet vault",d:"Save, tag and search code snippets with syntax highlighting and one-click copy.",tags:["React","Search","IndexedDB"],c:["#3d1420","#12303d"],live:"#",code:"#"}
+];
+const GL="0123456789ABCDEF{}[]<>/\\=+*#;:$%&|~^?!";
+const rnd=n=>{let s="";for(let i=0;i<n;i++)s+=GL[(Math.random()*GL.length)|0];return s};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m]);
+const grid=document.getElementById('grid');
+grid.innerHTML=projects.map(p=>`<article class="card">
+  <div class="thumb" style="--c1:${esc(p.c[0])};--c2:${esc(p.c[1])}"><pre aria-hidden="true"></pre><strong>${esc(p.t)}</strong></div>
+  <div class="body"><p>${esc(p.d)}</p><ul class="tags">${p.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <div class="links"><a href="${esc(p.live)}">Live demo</a><a href="${esc(p.code)}">Code</a></div></div></article>`).join('');
+for(const card of grid.querySelectorAll('.card')){
+  const pre=card.querySelector('pre');pre.textContent=rnd(520);let iv=0;
+  const on=()=>{if(iv||REDUCED)return;iv=setInterval(()=>{const a=pre.textContent.split('');for(let k=0;k<40;k++)a[(Math.random()*a.length)|0]=GL[(Math.random()*GL.length)|0];pre.textContent=a.join('')},60)};
+  const off=()=>{clearInterval(iv);iv=0};
+  card.addEventListener('pointerenter',on);card.addEventListener('pointerleave',off);
+  card.addEventListener('focusin',on);card.addEventListener('focusout',off);
+}
+
+/* ---------- canvas setup ---------- */
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TOUCH=matchMedia('(pointer: coarse)').matches;
+const cv=document.getElementById('bg'),ctx=cv.getContext('2d');
+const intro=document.getElementById('intro'),memo=document.getElementById('memo'),hint=document.getElementById('hint');
+if(TOUCH)document.getElementById('hintText').textContent='Swipe or tap to wipe';
+let W=0,H=0,DPR=1,CELL=18,cols=0,rows=0,ch,br,base,heat,atlasB,atlasH,AS=0;
+let revealed=false,parts=null,P=0,freed=0,t0=performance.now();
+let bump=0;const mouse={x:-9999,y:-9999,vx:0,vy:0,px:-9999,py:-9999,active:false};
+
+function makeAtlas(color){
+  const c=document.createElement('canvas');AS=Math.ceil(CELL*DPR);
+  c.width=AS*GL.length;c.height=AS;const g=c.getContext('2d');
+  g.fillStyle=color;g.font=`500 ${Math.round(CELL*.78*DPR)}px "JetBrains Mono",monospace`;
+  g.textAlign='center';g.textBaseline='middle';
+  for(let i=0;i<GL.length;i++)g.fillText(GL[i],i*AS+AS/2,AS/2+DPR);
+  return c;
+}
+function resize(gridOnly){
+  DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  CELL=(W<600?15:W<1200?17:19)+bump*4;
+  // canvas is a bit taller than the viewport so a sliding mobile address bar never shows a gap
+  const CH=H+(TOUCH?160:0);cv.width=W*DPR;cv.height=CH*DPR;cv.style.height=CH+'px';
+  cols=Math.ceil(W/CELL);rows=Math.ceil(CH/CELL);const n=cols*rows;
+  ch=new Uint8Array(n);br=new Float32Array(n);base=new Float32Array(n);heat=new Float32Array(n);
+  for(let i=0;i<n;i++){ch[i]=(Math.random()*GL.length)|0;base[i]=.05+Math.random()**3*.22;br[i]=base[i]}
+  atlasB=makeAtlas('#8fa3b8');atlasH=makeAtlas('#dff2ff');
+  if(!revealed&&!gridOnly)buildName();
+}
+
+/* ---------- name made of bits ---------- */
+function buildName(){
+  const off=document.createElement('canvas'),g=off.getContext('2d');
+  off.width=W;off.height=H;
+  const lines=W<640?['Damian','Lucic']:['Damian Lucic'];
+  let fs=Math.min(W*(lines.length>1?.26:.15),210);g.font=`800 ${fs}px Syne,sans-serif`;
+  const tw=Math.max(...lines.map(l=>g.measureText(l).width));if(tw>W*.88){fs*=W*.88/tw;g.font=`800 ${fs}px Syne,sans-serif`}
+  const lh=fs*.98,cy=H*.42,top=cy-lh*(lines.length-1)/2;
+  g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+  lines.forEach((l,k)=>g.fillText(l,W/2,top+k*lh));
+  memo.style.top=(top+(lines.length-1)*lh+fs*.62)+'px';
+  const step=Math.max(3,Math.round(fs/34)),d=g.getImageData(0,0,W,H).data,pts=[];
+  for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step)if(d[(y*W+x)*4+3]>128)pts.push(x,y);
+  P=pts.length/2;freed=0;
+  parts={hx:new Float32Array(P),hy:new Float32Array(P),x:new Float32Array(P),y:new Float32Array(P),vx:new Float32Array(P),vy:new Float32Array(P),life:new Float32Array(P),st:new Uint8Array(P),g:new Uint8Array(P),s:step};
+  for(let i=0;i<P;i++){parts.hx[i]=parts.x[i]=pts[i*2];parts.hy[i]=parts.y[i]=pts[i*2+1];parts.life[i]=1;parts.g[i]=(Math.random()*GL.length)|0;
+    // start scattered, assemble on load
+    if(!REDUCED){parts.x[i]=Math.random()*W;parts.y[i]=Math.random()*H}}
+}
+function kick(i,ox,oy,force){
+  const p=parts;if(p.st[i])return;
+  let dx=p.x[i]-ox,dy=p.y[i]-oy,d=Math.hypot(dx,dy)||1;
+  const f=force*(.6+Math.random()*.8);
+  p.vx[i]=dx/d*f+mouse.vx*.35+(Math.random()-.5)*3;
+  p.vy[i]=dy/d*f+mouse.vy*.35+(Math.random()-.5)*3-1.5;
+  p.st[i]=1;p.life[i]=1;freed++;
+}
+function explodeAll(ox,oy){for(let i=0;i<P;i++)kick(i,ox,oy,6+Math.random()*10)}
+function reveal(ox=W/2,oy=H*.44){
+  if(revealed)return;revealed=true;
+  if(parts)explodeAll(ox,oy);
+  memo.style.opacity=0;hint.style.opacity=0;
+  setTimeout(()=>{intro.classList.add('gone');document.body.classList.add('revealed');document.body.classList.remove('locked')},REDUCED?0:450);
+}
+
+/* ---------- input ---------- */
+function move(x,y){
+  if(mouse.px>-9000){mouse.vx=x-mouse.px;mouse.vy=y-mouse.py}
+  mouse.px=mouse.x=x;mouse.py=mouse.y=y;mouse.active=true;
+}
+addEventListener('pointermove',e=>move(e.clientX,e.clientY),{passive:true});
+const lift=()=>{mouse.active=false;mouse.x=mouse.y=mouse.px=mouse.py=-9999};
+addEventListener('pointerout',e=>{if(!e.relatedTarget)lift()});
+let down=null;
+intro.addEventListener('pointerdown',e=>{
+  mouse.px=mouse.py=-9999;move(e.clientX,e.clientY);down={x:e.clientX,y:e.clientY,t:performance.now()};
+  if(!parts)return;const R=e.pointerType==='touch'?90:70;
+  for(let i=0;i<P;i++)if(Math.hypot(parts.x[i]-e.clientX,parts.y[i]-e.clientY)<R)kick(i,e.clientX,e.clientY,10);
+});
+const up=e=>{
+  // a quick tap (no swipe) blows the whole name apart; a swipe keeps wiping until enough is gone
+  if(down&&e.pointerType!=='mouse'&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<14&&performance.now()-down.t<400)reveal(e.clientX,e.clientY);
+  down=null;if(e.pointerType!=='mouse')lift();
+};
+intro.addEventListener('pointerup',up);intro.addEventListener('pointercancel',()=>{down=null;lift()});
+document.getElementById('skip').addEventListener('click',()=>reveal());
+addEventListener('keydown',e=>{if(!revealed&&(e.key==='Enter'||e.key===' '||e.key==='Escape')){e.preventDefault();reveal()}});
+document.getElementById('replay').addEventListener('click',()=>{
+  revealed=false;scrollTo(0,0);document.body.classList.remove('revealed');document.body.classList.add('locked');
+  intro.classList.remove('gone');memo.style.opacity=1;hint.style.opacity=1;buildName();
+});
+let lastW=innerWidth,lastH=innerHeight;
+addEventListener('resize',()=>{clearTimeout(resize.t);resize.t=setTimeout(()=>{
+  // phones fire resize when the address bar slides; only rebuild on a real size change
+  if(innerWidth===lastW&&Math.abs(innerHeight-lastH)<140)return;
+  lastW=innerWidth;lastH=innerHeight;resize()},150)});
+
+/* ---------- frame ---------- */
+let ft=16,lastNow=0,fcount=0;
+function frame(now){
+  const t=(now-t0)/1000;
+  // adaptive quality: if a slow device can't keep up, use bigger (fewer) cells
+  if(lastNow){ft=ft*.95+(now-lastNow)*.05;if(++fcount>90&&ft>26&&bump<2){bump++;fcount=0;ft=16;resize(true)}}lastNow=now;
+  mouse.vx*=.85;mouse.vy*=.85;
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#06080c';ctx.fillRect(0,0,cv.width,cv.height);
+
+  // cursor heat on the grid
+  const R=revealed?110:150;
+  if(mouse.active){
+    const c0=Math.max(0,((mouse.x-R)/CELL)|0),c1=Math.min(cols-1,((mouse.x+R)/CELL)|0);
+    const r0=Math.max(0,((mouse.y-R)/CELL)|0),r1=Math.min(rows-1,((mouse.y+R)/CELL)|0);
+    for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){
+      const d=Math.hypot(c*CELL+CELL/2-mouse.x,r*CELL+CELL/2-mouse.y);
+      if(d<R){const i=r*cols+c,h=(1-d/R)**1.4;if(h>heat[i])heat[i]=h;if(Math.random()<h*.5)ch[i]=(Math.random()*GL.length)|0}
+    }
+  }
+  // free bits heat the code they fly over
+  if(parts&&freed){const p=parts;for(let i=0;i<P;i++)if(p.st[i]===1&&p.life[i]>0){
+    const c=(p.x[i]/CELL)|0,r=(p.y[i]/CELL)|0;if(c>=0&&r>=0&&c<cols&&r<rows){const k=r*cols+c,h=p.life[i]*.7;if(h>heat[k])heat[k]=h}}}
+
+  // draw grid
+  const n=cols*rows,cs=CELL*DPR;
+  for(let i=0;i<n;i++){
+    if(Math.random()<.0035){ch[i]=(Math.random()*GL.length)|0;br[i]=.35+Math.random()*.4}
+    br[i]+=(base[i]-br[i])*.03;heat[i]*=.94;
+    const c=i%cols,r=(i/cols)|0;
+    const wave=.06*Math.max(0,Math.sin(c*.09-r*.05+t*1.3))**6;
+    const a=br[i]+wave;
+    const x=c*cs,y=r*cs,g=ch[i]*AS;
+    if(a>.02){ctx.globalAlpha=Math.min(1,a);ctx.drawImage(atlasB,g,0,AS,AS,x,y,cs,cs)}
+    if(heat[i]>.03){ctx.globalAlpha=heat[i];ctx.drawImage(atlasH,g,0,AS,AS,x,y,cs,cs)}
+  }
+
+  // name particles
+  if(parts){
+    const p=parts,s=p.s*DPR*.78,KR=TOUCH?60:46,sp=Math.min(30,Math.hypot(mouse.vx,mouse.vy));
+    let alive=0;
+    for(let i=0;i<P;i++){
+      if(p.st[i]===0){
+        p.x[i]+=(p.hx[i]-p.x[i])*.07;p.y[i]+=(p.hy[i]-p.y[i])*.07;
+        if(mouse.active&&!revealed){const d=Math.hypot(p.x[i]-mouse.x,p.y[i]-mouse.y);if(d<KR+sp)kick(i,mouse.x,mouse.y,4+sp*.45)}
+        const sh=.55+.45*Math.max(0,Math.sin(p.hx[i]*.012-t*2.2+p.hy[i]*.004))**8;
+        ctx.globalAlpha=.62+sh*.38;ctx.fillStyle=sh>.75?'#ffffff':'#cfe2f2';
+        ctx.fillRect(p.x[i]*DPR,p.y[i]*DPR,s,s);alive++;
+      }else if(p.life[i]>0){
+        p.vx[i]*=.965;p.vy[i]=p.vy[i]*.965+.06;p.x[i]+=p.vx[i];p.y[i]+=p.vy[i];p.life[i]-=.011+Math.random()*.006;
+        if(Math.random()<.08)p.g[i]=(Math.random()*GL.length)|0;
+        const L=Math.max(0,p.life[i]);ctx.globalAlpha=L;
+        if(L>.55&&Math.random()<.5){ctx.fillStyle=L>.85?'#ff7a45':'#dff2ff';ctx.fillRect(p.x[i]*DPR,p.y[i]*DPR,s,s)}
+        else ctx.drawImage(atlasH,p.g[i]*AS,0,AS,AS,p.x[i]*DPR-cs/2,p.y[i]*DPR-cs/2,cs*.8,cs*.8);
+        alive++;
+      }
+    }
+    if(!revealed){
+      const prog=freed/P;memo.style.opacity=Math.max(0,1-prog*2.2);
+      if(prog>.04)hint.style.opacity=0;
+      if(prog>.5)reveal(mouse.x>-9000?mouse.x:W/2,mouse.y>-9000?mouse.y:H*.44);
+    }
+    if(revealed&&!alive)parts=null;
+  }
+  ctx.globalAlpha=1;
+  if(!REDUCED)requestAnimationFrame(frame);
+}
+
+const start=()=>{resize();
+  if(REDUCED){parts=null;frame(performance.now());reveal();addEventListener('resize',()=>setTimeout(()=>frame(performance.now()),200))}
+  else requestAnimationFrame(frame)};
+(document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(start);
+}
+</script>
 </body>
 </html>
